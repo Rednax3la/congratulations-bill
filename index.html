@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Achievement Award | Billbright Kimathi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold-light: #fde68a;
+      --gold-mid: #f59e0b;
+      --gold-deep: #b45309;
+      --amber-glow: #fbbf24;
+      --bg-dark: #0c0a04;
+      --bg-mid: #1c1508;
+      --text-body: #e5d5a3;
+      --text-muted: #a38c5a;
+    }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: radial-gradient(ellipse at top left, #2a1a00 0%, #0c0a04 50%, #12100a 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle particle/star background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 20% 15%, rgba(253,230,138,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 75% 30%, rgba(245,158,11,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 50% 70%, rgba(253,230,138,0.3) 0%, transparent 100%),
+        radial-gradient(2px 2px at 85% 80%, rgba(251,191,36,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 10% 90%, rgba(253,230,138,0.3) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 60% 50%, rgba(245,158,11,0.2) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      width: 100%;
+    }
+
+    /* Top crown ornament */
+    .crown-bar {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeDown 0.8s ease 0.1s forwards;
+    }
+    .crown-bar svg {
+      width: 80px;
+      height: auto;
+      filter: drop-shadow(0 0 12px rgba(251,191,36,0.6));
+    }
+
+    .card {
+      background: linear-gradient(160deg, rgba(255,255,255,0.06) 0%, rgba(180,83,9,0.04) 100%);
+      border: 1px solid rgba(253,230,138,0.15);
+      border-radius: 28px;
+      padding: 3rem 2.5rem;
+      box-shadow:
+        0 0 80px rgba(245,158,11,0.08),
+        0 24px 64px rgba(0,0,0,0.6),
+        inset 0 1px 0 rgba(253,230,138,0.12);
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.25s forwards;
+    }
+
+    .label {
+      font-family: 'Lora', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-mid);
+      margin-bottom: 1.2rem;
+      font-style: italic;
+    }
+
+    .name {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 40%, #fde68a 70%, #b45309 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+      filter: drop-shadow(0 2px 12px rgba(245,158,11,0.4));
+    }
+
+    .subtitle {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 2.2rem;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(253,230,138,0.3), transparent);
+    }
+    .divider-diamond {
+      width: 6px; height: 6px;
+      background: var(--gold-mid);
+      transform: rotate(45deg);
+      box-shadow: 0 0 8px var(--gold-mid);
+    }
+
+    .body-text {
+      color: var(--text-body);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 2.2rem;
+      font-style: italic;
+    }
+    .body-text strong {
+      color: var(--gold-light);
+      font-style: normal;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2.2rem;
+      text-align: left;
+    }
+    .stat-card {
+      background: rgba(245,158,11,0.06);
+      border: 1px solid rgba(253,230,138,0.1);
+      border-radius: 14px;
+      padding: 1.1rem 1.2rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .stat-card:hover {
+      background: rgba(245,158,11,0.1);
+      border-color: rgba(253,230,138,0.22);
+    }
+    .stat-label {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      font-family: 'Lora', serif;
+      margin-bottom: 0.45rem;
+    }
+    .stat-value {
+      font-size: 0.9rem;
+      color: var(--text-body);
+      line-height: 1.5;
+    }
+    .stat-value .highlight {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .verse {
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+      border-left: 2px solid rgba(245,158,11,0.3);
+      padding-left: 1rem;
+      text-align: left;
+    }
+
+    .download-btn {
+      display: inline-block;
+      width: 100%;
+      background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+      color: #0c0a04;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 1.1rem 2rem;
+      border-radius: 100px;
+      text-decoration: none;
+      box-shadow: 0 4px 24px rgba(245,158,11,0.35), 0 0 0 1px rgba(253,230,138,0.2);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+    .download-btn:hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow: 0 8px 36px rgba(245,158,11,0.5), 0 0 0 1px rgba(253,230,138,0.35);
+      filter: brightness(1.05);
+    }
+    .download-btn:active { transform: scale(0.98); }
+
+    .footer {
+      margin-top: 1.8rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 520px) {
+      .card { padding: 2rem 1.4rem; }
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <div class="crown-bar">
+      <!-- Crown SVG -->
+      <svg viewBox="0 0 80 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 36L16 12L28 24L40 4L52 24L64 12L76 36H4Z" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="16" cy="12" r="3" fill="#fde68a"/>
+        <circle cx="40" cy="4" r="3.5" fill="#fbbf24"/>
+        <circle cx="64" cy="12" r="3" fill="#fde68a"/>
+        <rect x="4" y="36" width="72" height="6" rx="3" fill="#f59e0b" opacity="0.6"/>
+      </svg>
+    </div>
+
+    <div class="card">
+      <p class="label">Crossroads Excellence Award &mdash; April 2026</p>
+
+      <h1 class="name">Billbright<br/>Kimathi</h1>
+      <p class="subtitle">Champion &bull; Crossroads Bible Studies &bull; 2026 Cohort</p>
+
+      <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+      <p class="body-text">
+        This certificate is awarded in recognition of <strong>outstanding performance</strong> during 
+        the April 2026 Bible Trivia. Billbright demonstrated not only a remarkable command of Scripture 
+        but also consistency across multiple competitive lobbies — a rare and commendable achievement. 
+        His performance stands as a testament to faithful study and a heart anchored in the Word.
+      </p>
+
+      <div class="stats">
+        <div class="stat-card">
+          <p class="stat-label">🏆 Rankings Achieved</p>
+          <p class="stat-value">
+            <span class="highlight">1st Place</span> — Lobby 1<br/>
+            <span class="highlight">1st Place</span> — Lobby 2<br/>
+            <span class="highlight">2nd Place</span> — Lobby 3
+          </p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">📖 Program</p>
+          <p class="stat-value">
+            Crossroads<br/>
+            April 2026 Trivia<br/>
+            <span class="highlight">3 lobbies competed</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="verse">
+        "Your word is a lamp to my feet and a light to my path."
+        <br/>— Psalm 119:105
+      </div>
+
+      <a href="Billbright_certificate.pdf" download="Billbright_Kimathi_Certificate.pdf" class="download-btn">
+        ↓ &nbsp; Download Official Certificate (PDF)
+      </a>
+
+      <p class="footer">
+        Awarded by Alexander Wambugu &bull; Crossroads Coordinator &bull; April 2026
+      </p>
+    </div>
+
+  </div>
+</body>
+</html>
